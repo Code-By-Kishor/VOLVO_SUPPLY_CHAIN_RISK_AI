@@ -1,0 +1,7 @@
+export type ValidationStep = { level: 'L1' | 'L2' | 'L3' | 'MANUAL_REVIEW'; status: 'PASSED' | 'FAILED' | 'PENDING'; reason: string };
+export type ImpactAnalysis = { id: number; alert_id: number; supplier_id: number | null; score: number; impact_level: string; recommendation: string; summary: string; current_month_delivery_count: number; active_order_count: number; rejected_reason: string | null; manual_review_required: boolean; created_at: string; };
+export type Alert = { id: number; raw_text: string; source: string; supplier_name: string | null; incident_type: string | null; location: string | null; injury_count: number; production_impact: string | null; severity: string; relevance: boolean; status: string; validation_status: string; validation_trace: ValidationStep[]; ai_provider: string; created_at: string; impact_analysis?: ImpactAnalysis | null; };
+export type Supplier = { id: number; name: string; tier: number; location: string; category: string; active: boolean; criticality: string };
+export type PurchaseOrder = { id: number; supplier_id: number; po_number: string; material: string; quantity: number; status: string; order_date: string };
+export type GCRCase = { id: number; case_number: string; impact_analysis_id: number; status: string; created_by: string; decision_notes: string; created_at: string };
+export type DashboardSummary = { total_alerts: number; open_cases: number; pending_manual_reviews: number; rejected_alerts: number; critical_alerts: number; supplier_count: number };
